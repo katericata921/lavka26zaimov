@@ -15,5 +15,5 @@ git pull
 
 
 --------- Config Only 
-git config --global user.name 'Asenov'
+git config --global user.name 'kak'
 git config --global user.email 'iskam airpods3 pro'
