@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Училищна Лавка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🍔 Училищна Лавка 🍟</h1>
+    <p class="subtitle">Кликни върху продукт, за да избереш съставки или да го добавиш:</p>
+
+    <!-- Тук JS ще зареди всички продукти -->
+    <div class="products-grid" id="products-list"></div>
+
+    <!-- Количка -->
+    <div class="cart-section">
+        <h2>🛒 Твоята поръчка</h2>
+        <div id="cart-items">Количката е празна.</div>
+        <h3 id="cart-total">Общо: 0.00 лв.</h3>
+        
+        <input type="text" id="customer-name" placeholder="Въведи твоето име...">
+        <button class="btn-order" onclick="submitOrder()">Поръчай сега</button>
+    </div>
+
+    <!-- Списък с вече направени поръчки -->
+    <div class="orders-history">
+        <h3>📋 Направени поръчки днес</h3>
+        <div id="orders-list">Няма направени поръчки.</div>
+        <button class="btn-clear" onclick="clearHistory()">Изчисти историята</button>
+    </div>
+</div>
+
+<!-- Модален прозорец за избор на съставки / добавяне -->
+<div id="ingredient-modal" class="modal">
+    <div class="modal-content">
+        <h2 id="modal-title">Продукт</h2>
+        <p>Базова цена: <span id="modal-base-price">0.00</span> лв.</p>
+        <hr>
+        <h4 id="modal-subtitle">Избери добавки:</h4>
+        <div id="modal-ingredients"></div>
+        <hr>
+        <h3>Цена за продукта: <span id="modal-current-price">0.00</span> лв.</h3>
+        <button class="btn-order" onclick="addToCart()">Добави в поръчката</button>
+        <button class="btn-close" onclick="closeModal()">Отказ</button>
+    </div>
+</div>
+
+<script src="js.js"></script>
+</body>
+</html>
