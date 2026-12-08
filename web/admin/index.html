@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ Панел - Училищна Лавка</title>
+    <!-- Поправен път към CSS файла, който е в папка web -->
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <!-- Тъмен графитен Header -->
+    <header class="admin-header">
+        <div class="admin-header-inner">
+            <h2>🛠️ Админ Панел — Училищна Лавка</h2>
+            <!-- Поправен път към ученическия сайт в папка web -->
+            <a href="../index.html" target="_blank" class="btn-view-site">👁️ Отвори сайта на лавката</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 1. Горна лента с обобщена статистика (KPI Cards) -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <span class="kpi-label">Брой поръчки днес</span>
+                <div class="kpi-value" id="kpi-total-orders">0</div>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Активни поръчки</span>
+                <div class="kpi-value kpi-orange" id="kpi-active-orders">0</div>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Дневен оборот</span>
+                <div class="kpi-value kpi-green" id="kpi-revenue">0.00 лв.</div>
+            </div>
+        </div>
+
+        <!-- 2. Табло за управление на поръчките (Live Orders) -->
+        <div class="admin-orders-board">
+            <!-- Лява колона: Приготвя се -->
+            <div class="orders-column">
+                <div class="col-header">
+                    <h3>⏳ В процес на изпълнение</h3>
+                    <button class="btn-refresh" onclick="loadAdminData()">🔄 Обнови</button>
+                </div>
+                <div id="active-orders-list">Няма активни поръчки.</div>
+            </div>
+
+            <!-- Дясна колона: Завършени -->
+            <div class="orders-column">
+                <div class="col-header">
+                    <h3>✅ Завършени поръчки</h3>
+                    <button class="btn-clear" onclick="clearCompletedOrders()">Изчисти</button>
+                </div>
+                <div id="completed-orders-list">Няма завършени поръчки.</div>
+            </div>
+        </div>
+
+        <!-- 3. Управление на менюто и наличностите (Menu Manager) -->
+        <div class="menu-manager-section">
+            <h3>📋 Управление на менюто и наличностите</h3>
+            <div id="admin-menu-list" class="admin-menu-list"></div>
+
+            <hr style="margin: 25px 0; border: 0; border-top: 1px solid #eee;">
+
+            <!-- Форма за добавяне на нов продукт -->
+            <h4>➕ Добави нов продукт в менюто</h4>
+            <div class="add-product-form">
+                <input type="text" id="new-prod-icon" placeholder="Икона (напр. 🍕)" maxlength="4" style="width: 110px;">
+                <input type="text" id="new-prod-name" placeholder="Име на продукта (напр. Парче пица)">
+                <input type="number" id="new-prod-price" placeholder="Цена (лв.)" step="0.10" min="0" style="width: 140px;">
+                <button class="btn-order" onclick="addNewProduct()" style="width: auto; margin: 0; padding: 12px 20px;">Запази</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Логиката е в същата папка admin -->
+    <script src="admin.js"></script>
+</body>
+</html>
